@@ -1,0 +1,142 @@
+name: Verify Map2Medic & optional VPS deployment
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: m2m_ci
+          MYSQL_USER: m2m_ci
+          MYSQL_PASSWORD: disposable_ci_only
+          MYSQL_ROOT_PASSWORD: disposable_root_only
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping -h 127.0.0.1" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check repository contents
+        run: node scripts/repository-check.mjs
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install frontend dependencies & typecheck
+        run: |
+          npm ci
+          npm run lint
+          npm test
+          npm run test:parity
+          bash scripts/test-release.sh
+      - name: Exercise checkout and safety screens
+        working-directory: e2e
+        run: |
+          npm ci
+          node dom.mjs
+          node provider-dom.mjs
+          node provider-navigation-dom.mjs
+          node patient-completion-dom.mjs
+          node visit-updates-dom.mjs
+          node --import tsx patient-profile-dom.mjs
+          npx playwright install --with-deps chromium --only-shell
+          npx playwright test --workers=1
+
+      - name: Verify isolated database migrations and transactions
+        env:
+          NODE_ENV: test
+          MIGRATION_TARGET: 127.0.0.1:3306/m2m_ci
+          MIGRATION_ENV: test
+          MIGRATION_USER: m2m_ci
+          DATABASE_URL: mysql://m2m_ci:disposable_ci_only@127.0.0.1:3306/m2m_ci
+        run: |
+          npm run db:migrate -- --initialize
+          npm run db:migrate
+          npm run test:mysql
+
+      - name: Build frontend (Patient/Provider + /admin bundles)
+        env:
+          VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_URL || '/api' }}
+          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
+        run: |
+          npm run build
+          npm run test:smoke
+          printf '%s\n' "$GITHUB_SHA" > dist-server/BUILD_ID
+          test -f frontend/dist/index.html
+          test -f frontend/dist/admin.html
+
+      - name: Upload built frontend and server artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: |
+            frontend/dist
+            dist-server
+          retention-days: 1
+
+  deploy-hostinger:
+    # VPS only. hPanel imports the repository directly; do not enable this job for hPanel.
+    concurrency: map2medic-production
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && vars.NODE_CUTOVER_APPROVED == 'true'
+    environment: production
+    needs: build-and-verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download built artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: frontend-dist
+          path: ./
+
+      - name: Deploy over SSH + rsync to Hostinger
+        env:
+          HOSTINGER_HOST: ${{ secrets.HOSTINGER_HOST }}
+          HOSTINGER_PORT: ${{ secrets.HOSTINGER_PORT }}
+          HOSTINGER_USER: ${{ secrets.HOSTINGER_USER }}
+          HOSTINGER_KNOWN_HOSTS: ${{ secrets.HOSTINGER_KNOWN_HOSTS }}
+          HOSTINGER_SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          HOSTINGER_APP_DIR: ${{ secrets.HOSTINGER_APP_DIR }}
+        run: |
+          if [ -z "$HOSTINGER_HOST" ] || [ -z "$HOSTINGER_USER" ] || [ -z "$HOSTINGER_SSH_KEY" ] || [ -z "$HOSTINGER_APP_DIR" ]; then
+            echo "::error::Missing production deployment configuration"
+            exit 1
+          fi
+
+          SSH_PORT="${HOSTINGER_PORT:-22}"
+          mkdir -p ~/.ssh
+          printf '%s\n' "$HOSTINGER_SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          : "${HOSTINGER_KNOWN_HOSTS:?Set a verified SSH known_hosts entry}"
+          printf '%s\n' "$HOSTINGER_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+          [[ "$HOSTINGER_APP_DIR" == /var/www/map2medic ]]
+          target="$HOSTINGER_USER@$HOSTINGER_HOST"
+          release="$HOSTINGER_APP_DIR/releases/$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          remote=(ssh -o StrictHostKeyChecking=yes -i ~/.ssh/id_deploy -p "$SSH_PORT" "$target")
+          "${remote[@]}" "mkdir '$release'"
+          rsync -azR -e "ssh -o StrictHostKeyChecking=yes -i ~/.ssh/id_deploy -p $SSH_PORT" \
+            server.js package.json package-lock.json frontend/dist dist-server deploy/hostinger_deploy.sh \
+            "$target:$release/"
+          "${remote[@]}" "BUILD_ID=$GITHUB_SHA bash '$release/deploy/hostinger_deploy.sh'"

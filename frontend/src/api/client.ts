@@ -1,0 +1,11 @@
+import {catalogApi} from './catalog';
+import {identityApi} from './identity';
+import {patientsApi} from './patients';
+import {providersApi} from './providers';
+import {bookingsApi} from './bookings';
+import {packagesApi} from './packages';
+export const api={...packagesApi,...catalogApi,...identityApi,...patientsApi,...providersApi,...bookingsApi};
+export {adminApi} from './admin';
+export type * from './models';
+export type * from './finance';
+export {API_ROOT,ApiError,isServiceUnavailableError,setAuthToken,getAuthToken} from './transport';

@@ -1,0 +1,20 @@
+name: map2medic-local
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${LOCAL_ROOT:?Missing local root password}
+      MYSQL_DATABASE: map2medic_dev
+      MYSQL_USER: map2medic_dev
+      MYSQL_PASSWORD: ${LOCAL_PASS:?Missing local password}
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h127.0.0.1 -u$$MYSQL_USER -D$$MYSQL_DATABASE -e 'SELECT 1'"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+volumes:
+  dbdata:

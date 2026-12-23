@@ -1,0 +1,2 @@
+SET @ddl=IF(EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='checkout_intents' AND column_name='last_reconciled_at'),'SELECT 1','ALTER TABLE checkout_intents ADD COLUMN last_reconciled_at DATETIME(3) NULL, ADD COLUMN reconciliation_code VARCHAR(30) NULL, ADD INDEX reconciliation_queue(payment_id,last_reconciled_at,created_at)');
+PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt;

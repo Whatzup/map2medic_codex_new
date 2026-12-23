@@ -1,0 +1,45 @@
+# Recreated by npm ci / npm run build (keep package-lock.json files).
+node_modules/
+build/
+dist/
+dist-server/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Local credentials and private clinical data. The example contains placeholders only.
+.env*
+!.env.example
+/backend/uploads/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local archives / database exports. Keep database/schema.sql and migrations tracked.
+archives/
+backups/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.7z
+*.rar
+*.dump
+*.sqlite
+*.sqlite3
+*.bak
+*_dump.sql
+*_backup.sql
+
+# Generated tests, editor/AI state and machine files.
+.aistudio/
+.antigravity/
+.checkpoints/
+.vscode/
+e2e/test-results/
+e2e/playwright-report/
+.DS_Store
+*.log
+bun.lock*

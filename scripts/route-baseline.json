@@ -1,0 +1,934 @@
+[
+  {
+    "key": "DELETE /api/admin/catalog/services/:id",
+    "legacy": true
+  },
+  {
+    "key": "DELETE /api/cart",
+    "legacy": true
+  },
+  {
+    "key": "DELETE /api/cart/items/:id",
+    "legacy": true
+  },
+  {
+    "key": "DELETE /api/patient/family-members/:id",
+    "legacy": false
+  },
+  {
+    "key": "DELETE /api/patients/:id/prescriptions/:id",
+    "legacy": true
+  },
+  {
+    "key": "DELETE /api/prescriptions/:id",
+    "legacy": true
+  },
+  {
+    "key": "DELETE /api/services/:id",
+    "legacy": true
+  },
+  {
+    "key": "DELETE /api/users/:id/addresses/:id",
+    "legacy": true
+  },
+  {
+    "key": "DELETE /api/users/:id/family-members/:id",
+    "legacy": true
+  },
+  {
+    "key": "DELETE /api/users/:id/notifications",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/admin/audit-logs",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/admin/auth/bootstrap-status",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/admin/auth/me",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/admin/bookings",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/admin/bookings/:id/timeline",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/admin/catalog/services",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/admin/feedback/app",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/admin/overview/metrics",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/admin/payments/reconciliation",
+    "legacy": false
+  },
+  {
+    "key": "GET /api/admin/providers/verification-queue",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/admin/safety/escalations",
+    "legacy": false
+  },
+  {
+    "key": "GET /api/admin/users",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/auth/capabilities",
+    "legacy": false
+  },
+  {
+    "key": "GET /api/auth/me",
+    "legacy": false
+  },
+  {
+    "key": "GET /api/auth/whatsapp/webhook",
+    "legacy": false
+  },
+  {
+    "key": "GET /api/bookings",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/bookings/:id",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/bookings/:id/messages",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/bookings/active",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/cart",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/categories",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/config",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/db-status",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/feedback/app/me",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/geocode/ip",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/health",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/patient/bookings/:id/addons",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/patient/family-members",
+    "legacy": false
+  },
+  {
+    "key": "GET /api/patient/profile",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/patients/:id/prescriptions",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/patients/:id/vitals",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/provider/addons/catalog",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/provider/availability-settings",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/provider/bank-account",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/provider/bank-details",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/provider/credentials",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/provider/dispatch/incoming",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/provider/earnings/ledger",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/provider/earnings/summary",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/provider/profile/overview",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/provider/visits",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/provider/visits/:id/addons",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/provider/visits/:id/audit",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/provider/visits/:id/briefing",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/provider/visits/:id/escalations",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/providers",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/providers/:id/payouts",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/providers/:id/reviews",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/providers/:id/schedules",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/providers/best-available",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/providers/eligible",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/ready",
+    "legacy": false
+  },
+  {
+    "key": "GET /api/services",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/services/:id",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/stats",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/teleconsult/sessions/booking/:id",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/users/:id/addresses",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/users/:id/family-members",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/users/:id/notifications",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/users/profile",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/admin/feedback/app",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/bookings",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/bookings/:id",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/bookings/:id/request-status",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/care-durations",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/categories",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/feedback/app/me",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/health",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/patient/bookings/:id/addons",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/provider/addons/catalog",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/provider/availability-settings",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/provider/bank-details",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/provider/dispatch/incoming",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/provider/earnings/ledger",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/provider/earnings/summary",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/provider/visits",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/provider/visits/:id/addons",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/provider/visits/:id/audit",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/provider/visits/:id/briefing",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/provider/visits/:id/escalations",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/providers/:id/incoming-requests",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/providers/eligible",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/ready",
+    "legacy": false
+  },
+  {
+    "key": "GET /api/v1/services",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/services/:id",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/specialists",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/tracking/:id",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/visits",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/v1/visits/:id",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/visits",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/visits/:id",
+    "legacy": true
+  },
+  {
+    "key": "GET /api/vitals",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/admin/bookings/:id/override-status",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/admin/catalog/services/:id",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/admin/providers/:id/documents/:id",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/admin/providers/:id/skills/:id/review",
+    "legacy": false
+  },
+  {
+    "key": "PATCH /api/admin/users/:id/status",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/bookings/:id/cancel",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/bookings/:id/items/:id",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/bookings/:id/status",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/cart/items/:id",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/notifications/:id/read",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/provider-documents/:id/verify",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/provider/pause-toggle",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/provider/skills",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/provider/status",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/provider/visits/:id/kit-checklist/:id",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/providers/:id/availability",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/providers/:id/profile",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/providers/:id/skills",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/teleconsult/sessions/:id/complete",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/teleconsult/sessions/:id/start",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/users/:id/addresses/:id/primary",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/users/:id/notifications/read-all",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/v1/bookings/:id/cancel",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/v1/provider/pause-toggle",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/v1/provider/visits/:id/kit-checklist/:id",
+    "legacy": true
+  },
+  {
+    "key": "PATCH /api/visits/:id/cancel",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/admin/auth/2fa/disable",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/admin/auth/2fa/enable",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/admin/auth/2fa/setup",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/admin/auth/2fa/verify",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/admin/auth/bootstrap",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/admin/auth/login",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/admin/auth/logout",
+    "legacy": false
+  },
+  {
+    "key": "POST /api/admin/auth/otp/request",
+    "legacy": false
+  },
+  {
+    "key": "POST /api/admin/auth/otp/verify",
+    "legacy": false
+  },
+  {
+    "key": "POST /api/admin/bookings/:id/reassign",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/admin/catalog/services",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/admin/providers/:id/verify",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/admin/providers/:id/verify-bank",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/admin/safety/escalations/:id/acknowledge",
+    "legacy": false
+  },
+  {
+    "key": "POST /api/admin/staff",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/auth/firebase/exchange",
+    "legacy": false
+  },
+  {
+    "key": "POST /api/auth/login/password",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/auth/logout",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/auth/otp/request",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/auth/otp/send",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/auth/otp/verify",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/auth/password/forgot",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/auth/password/reset",
+    "legacy": false
+  },
+  {
+    "key": "POST /api/auth/register",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/auth/signup",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/auth/whatsapp/webhook",
+    "legacy": false
+  },
+  {
+    "key": "POST /api/bookings",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/bookings/:id/accept",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/bookings/:id/approve",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/bookings/:id/arrived",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/bookings/:id/cancel",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/bookings/:id/complete-patient",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/bookings/:id/complete-provider",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/bookings/:id/decline",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/bookings/:id/enroute",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/bookings/:id/provider-cancel",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/bookings/:id/review",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/bookings/:id/start-service",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/bookings/:id/verify-checkout-otp",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/cart",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/cart/items",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/feedback/app",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/messages",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/notifications",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/patient/bookings/:id/addons/:id/respond",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/patient/family-members",
+    "legacy": false
+  },
+  {
+    "key": "POST /api/patients/:id/prescriptions",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/payments/create-order",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/payments/verify",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/payments/webhook",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/payouts",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/prescriptions",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/prescriptions/upload",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/provider/credentials/upload",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/provider/dispatch/:id/accept",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/provider/dispatch/:id/decline",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/provider/earnings/payout-request",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/provider/visits/:id/addons",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/provider/visits/:id/escalate-doctor",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/provider/visits/:id/sos",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/providers/:id/documents",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/reviews",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/schedules",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/services",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/teleconsult/sessions",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/users/:id/addresses",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/users/:id/family-members",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/users/sync",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/v1/booking-requests/:id/respond",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/v1/bookings",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/v1/bookings/:id/cancel",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/v1/bookings/:id/request-provider",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/v1/bookings/:id/retry-dispatch",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/v1/bookings/:id/review",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/v1/bookings/:id/switch-to-auto",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/v1/feedback/app",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/v1/patient/bookings/:id/addons/:id/respond",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/v1/payments/create-order",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/v1/payments/verify",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/v1/payments/webhook",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/v1/provider/dispatch/:id/accept",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/v1/provider/dispatch/:id/decline",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/v1/provider/earnings/payout-request",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/v1/provider/visits/:id/addons",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/v1/provider/visits/:id/escalate-doctor",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/v1/provider/visits/:id/sos",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/visits/:id/cancel",
+    "legacy": true
+  },
+  {
+    "key": "POST /api/vitals",
+    "legacy": true
+  },
+  {
+    "key": "PUT /api/config",
+    "legacy": true
+  },
+  {
+    "key": "PUT /api/feedback/app",
+    "legacy": true
+  },
+  {
+    "key": "PUT /api/patient/family-members/:id",
+    "legacy": false
+  },
+  {
+    "key": "PUT /api/patient/profile",
+    "legacy": true
+  },
+  {
+    "key": "PUT /api/provider/availability-settings",
+    "legacy": true
+  },
+  {
+    "key": "PUT /api/provider/bank-account",
+    "legacy": true
+  },
+  {
+    "key": "PUT /api/provider/bank-details",
+    "legacy": true
+  },
+  {
+    "key": "PUT /api/provider/credentials",
+    "legacy": true
+  },
+  {
+    "key": "PUT /api/services/:id/pricing",
+    "legacy": true
+  },
+  {
+    "key": "PUT /api/users/:id/addresses/:id/default",
+    "legacy": true
+  },
+  {
+    "key": "PUT /api/users/:id/addresses/:id/primary",
+    "legacy": true
+  },
+  {
+    "key": "PUT /api/users/:id/family-members/:id",
+    "legacy": true
+  },
+  {
+    "key": "PUT /api/users/profile",
+    "legacy": true
+  },
+  {
+    "key": "PUT /api/v1/bookings/:id/status",
+    "legacy": true
+  },
+  {
+    "key": "PUT /api/v1/feedback/app",
+    "legacy": true
+  },
+  {
+    "key": "PUT /api/v1/provider/availability-settings",
+    "legacy": true
+  },
+  {
+    "key": "PUT /api/v1/provider/bank-details",
+    "legacy": true
+  }
+]

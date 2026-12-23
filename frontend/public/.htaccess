@@ -1,0 +1,20 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 1. Do not rewrite API, uploads, or WebSocket endpoints to index.html
+  RewriteRule ^(api|uploads|ws)(/.*)?$ - [L]
+
+  # 2. Standalone Admin Console routing
+  RewriteRule ^admin/?$ /admin.html [L]
+  RewriteRule ^admin/.*$ /admin.html [L]
+
+  # 3. Serve real static files directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # 4. Patient & Provider SPA fallback
+  RewriteRule . /index.html [L]
+</IfModule>
+
